@@ -6,7 +6,13 @@
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
-# React Router: do not send app routes to index for /api (handled by functions).
+# /api must hit the function before the SPA fallback (Netlify also uses config.path in api.ts).
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api"
+  status = 200
+  force = true
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
