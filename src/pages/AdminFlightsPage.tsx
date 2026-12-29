@@ -153,7 +153,7 @@ export function AdminFlightsPage() {
     event.preventDefault()
     if (pending) return
     if (!blocks || seatCount === 0) {
-      setError('좌석 배치를 다시 확인해 주세요. 예: 시작 열 8, 열 수 7, 좌석 AB,CD')
+      setError('좌석 배치를 다시 확인해 주세요. 예: 시작 열 8, 열 수 4, 좌석 A,BC')
       return
     }
     const boardingStarts = normalizeSeoulInput(form.boardingStarts)
@@ -287,11 +287,11 @@ export function AdminFlightsPage() {
         </div>
         <label>
           좌석 배치 (통로는 쉼표)
-          <input onChange={(event) => update({ blocks: event.target.value })} placeholder="AB,CD" required value={form.blocks} />
+          <input onChange={(event) => update({ blocks: event.target.value })} placeholder="A,BC" required value={form.blocks} />
         </label>
         <label>
           없는 좌석 (선택)
-          <input onChange={(event) => update({ missing: event.target.value })} placeholder="08A, 14D" value={form.missing} />
+          <input onChange={(event) => update({ missing: event.target.value })} placeholder="08A, 11C" value={form.missing} />
         </label>
         <p className="admin-form__seats">좌석 수 <strong>{seatCount}</strong>석</p>
         <label className="admin-form__check">

@@ -1,7 +1,7 @@
 import type { SeatLayout } from '@/features/flights/types'
 
-/** Same layout as the original seat screen: rows 08-14, seats A B | C D. */
-export const DEFAULT_LAYOUT: SeatLayout = { firstRow: 8, rows: 7, blocks: ['AB', 'CD'], missing: [] }
+/** Rows 08-11, seats A | B C. Left side has one seat, right side has two. */
+export const DEFAULT_LAYOUT: SeatLayout = { firstRow: 8, rows: 4, blocks: ['A', 'BC'], missing: [] }
 
 export const layoutLetters = (layout: SeatLayout) => layout.blocks.join('').split('')
 
