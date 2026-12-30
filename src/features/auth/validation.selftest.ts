@@ -11,6 +11,8 @@ const cases: Array<[string, string | null, string | null]> = [
   ['empty student', validateStudentId(''), '학번을 입력해 주세요.'],
   ['letters student', validateStudentId('ab12'), '학번은 숫자 5자리로 입력해 주세요. (예: 20233)'],
   ['ok student', validateStudentId('20233'), null],
+  ['grade 3 student', validateStudentId('30233'), null],
+  ['grade 4 student', validateStudentId('40233'), '없는 학번입니다. 1~3학년, 1~12반, 1~35번만 가능합니다.'],
   ['empty name', validateName(''), '이름을 입력해 주세요.'],
   ['ok name', validateName('홍길동'), null],
   ['empty year', validateBirthYear(''), '출생연도를 선택해 주세요.'],
@@ -29,8 +31,8 @@ let allowed = 0
 for (let id = 0; id < 100000; id += 1) {
   if (validateStudentId(String(id).padStart(5, '0')) === null) allowed += 1
 }
-// 2 grades x 12 classes x 35 numbers + the test ID
-if (allowed !== 841) throw new Error(`expected 841 allowed IDs, got ${allowed}`)
+// 3 grades x 12 classes x 35 numbers + the test ID
+if (allowed !== 1261) throw new Error(`expected 1261 allowed IDs, got ${allowed}`)
 
 for (const [label, actual, expected] of cases) {
   if (actual !== expected) {

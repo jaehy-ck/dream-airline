@@ -2,7 +2,7 @@ export const AUTH_ERROR_MESSAGES = {
   not_configured: '데이터베이스가 연결되지 않았습니다. 환경 설정을 확인해 주세요.',
   network: '네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.',
   db: '데이터베이스에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.',
-  invalid_student: '없는 학번입니다. 1~2학년, 1~12반, 1~35번만 가능합니다.',
+  invalid_student: '없는 학번입니다. 1~3학년, 1~12반, 1~35번만 가능합니다.',
   invalid_name: '이름을 입력해 주세요.',
   invalid_birth: '출생연도를 선택해 주세요.',
   name_mismatch: '이 학번에 저장된 이름과 일치하지 않습니다. 처음 사용한 이름을 입력해 주세요.',
